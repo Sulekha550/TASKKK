@@ -139,6 +139,10 @@ export async function apiRequest<T>(
 
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
+    if (res.status === 401 && typeof window !== 'undefined' && !path.startsWith('/auth/')) {
+      clearAuth();
+      window.location.href = '/login';
+    }
     throw new Error(data.message || `Request failed with status ${res.status}`);
   }
   return data as T;

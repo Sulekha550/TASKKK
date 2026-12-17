@@ -27,7 +27,7 @@ import {
 } from 'recharts';
 import { AdminShell } from '@/components/AdminShell';
 import { StatusBadge } from '@/components/StatusBadge';
-import { apiRequest, DashboardData } from '@/lib/api';
+import { apiRequest, DashboardData, getToken } from '@/lib/api';
 
 const STATUS_COLORS: Record<string, string> = {
   PENDING: '#F59E0B',
@@ -43,6 +43,7 @@ export default function AdminDashboardPage() {
   const [error, setError] = useState('');
 
   async function loadDashboard() {
+    if (!getToken()) return;
     setLoading(true);
     setError('');
     try {

@@ -28,6 +28,14 @@ if (env.NODE_ENV !== 'test') {
   app.use(morgan('dev'));
 }
 
+app.get('/', (_req, res) => {
+  res.status(200).json({
+    status: 'ok',
+    service: 'HomeEase API',
+    endpoints: ['/health', '/api/services', '/api/categories', '/api/bookings'],
+  });
+});
+
 app.get('/health', (_req, res) => {
   res.status(200).json({ status: 'ok', service: 'homeease-backend' });
 });

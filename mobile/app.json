@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "HomeEase",
+    "slug": "homeease",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#142D4E"
+      }
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}

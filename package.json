@@ -1,0 +1,12 @@
+{
+  "name": "homeease-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node dev.js",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:admin": "npm --prefix admin run dev",
+    "dev:mobile": "npm --prefix mobile start",
+    "test": "npm --prefix backend test"
+  }
+}
